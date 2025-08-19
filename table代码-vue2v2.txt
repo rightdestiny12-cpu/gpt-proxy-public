@@ -1,0 +1,115 @@
+<template>
+  <div class="container">
+    <h2 class="title">事故预防服务项目和须次约定</h2>
+    <p class="description">保险人将在保险期间内，按照《安全生产责任保险实施办法》及有关细则或标准要求，为被保险人提供以下服务项目：</p>
+
+    <el-table :data="tableData" style="width: 100%" border>
+      <el-table-column label="序号" width="80">
+        <template slot-scope="scope">
+          <span>{{ scope.row.index }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="服务项目">
+        <template slot-scope="scope">
+          <div class="checkbox-wrapper">
+            <el-checkbox v-model="scope.row.checked">{{ scope.row.serviceItem }}</el-checkbox>
+          </div>
+          <span v-if="scope.row.checked" class="note">(本项必须勾选，只能填写大于等于1的数字)</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="保险内服务次数">
+        <template slot-scope="scope">
+          <el-input
+            v-if="scope.row.checked"
+            v-model="scope.row.serviceCount"
+            placeholder="请输入次数"
+            size="small"
+            style="width: 120px;"
+          ></el-input>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <div class="footer">
+      <el-button type="primary" @click="submitForm">提交</el-button>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      tableData: [
+        { index: 1, serviceItem: '安全生产宣传教育培训', checked: false, serviceCount: '' },
+        { index: 2, serviceItem: '安全风险辨识、评价、评估', checked: false, serviceCount: '' },
+        { index: 3, serviceItem: '安全生产标准化管理体系建设', checked: false, serviceCount: '' },
+        { index: 4, serviceItem: '生产重大事故隐患排查', checked: false, serviceCount: '' },
+        { index: 5, serviceItem: '安全生产应急预案编制和应急演练', checked: false, serviceCount: '' },
+        { index: 6, serviceItem: '安全生产科技创新、设备研发推广应用', checked: false, serviceCount: '' },
+        { index: 7, serviceItem: '其他有关注事预防工作', checked: false, serviceCount: '' }
+      ]
+    };
+  },
+  methods: {
+    submitForm() {
+      this.$message.success('表单已提交！');
+    }
+  }
+};
+</script>
+
+<style scoped>
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  text-align: center;
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.description {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.el-table {
+  margin-top: 20px;
+  border: none;
+}
+
+.el-table th {
+  background-color: #3498db;
+  color: white;
+}
+
+.el-checkbox {
+  margin-top: 5px;
+}
+
+.note {
+  color: red;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.el-button {
+  width: 150px;
+}
+</style>
